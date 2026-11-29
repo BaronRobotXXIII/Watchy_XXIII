@@ -1,0 +1,110 @@
+# Receiver test vectors for the luxury BLE/Wi-Fi beacon.
+# test_ssid: clearly-synthetic SSID for driving a receiver directly.
+#   NOTE: the firmware no longer broadcasts WiFi SSIDs (the WiFi beacon was replaced by
+#   LuxuryHostname); this file is kept as reference only.
+# production_broadcast_behavior: DOCUMENTED real-world behaviour (public sources), NOT a literal SSID to transmit.
+#   Most products broadcast no persistent brand-named AP (hotspots off by default, setup-only transient nets, or BLE-only pairing).
+# production_ssid_regex: shape pattern for parser testing ONLY, filled where a broadcast shape is documented; empty means no documented stable broadcast.
+#   Patterns match the SHAPE (char classes/placeholders), not real device strings; they are not usable as spoof constants.
+# source=researched (checked vs vendor/official docs) or category (general device-class behaviour, not product-specific).
+brand,test_ssid,production_broadcast_behavior,production_ssid_regex,source
+Audi,Audi-TEST,"Hotspot OFF by default; if enabled, user/carrier-set name (not a bare marque)",,researched
+Porsche,Porsche-TEST,PCM hotspot name user-configurable; no documented factory default,,researched
+BMW,BMW-TEST,'My BMW Hotspot' + VIN/random suffix; separate operating net is hidden 'DIRECT-...',^My BMW Hotspot [0-9A-Fa-f]{4}$,researched
+Mercedes-Benz,Mercedes-Benz-TEST,"MBUX: 'MBUX <id>' / 'DIRECT-MBUX <id>' / older 'MB Hotspot <id>', device-specific suffix",^(DIRECT-)?(MBUX|MB Hotspot) [0-9A-Z]{5}$,researched
+Ferrari,Ferrari-TEST,"In-car hotspot OFF by default; if enabled, system/app-named with device-specific suffix, not a bare marque",,category
+Jaguar,Jaguar-TEST,InControl: name shown in car's router menu; no documented default,,researched
+Tesla,Tesla-TEST,No hotspot SSID broadcast (car joins networks only),,researched
+Rivian,Rivian-TEST,"In-car hotspot OFF by default; if enabled, system/app-named with device-specific suffix, not a bare marque",,category
+Lotus,Lotus-TEST,"In-car hotspot OFF by default; if enabled, system/app-named with device-specific suffix, not a bare marque",,category
+NIO,NIO-TEST,"In-car hotspot OFF by default; if enabled, system/app-named with device-specific suffix, not a bare marque",,category
+Volkswagen Group,Volkswagen Group-TEST,Hotspot OFF by default; name set in car or myVW app,,researched
+Toyota,Toyota-TEST,OFF by default; Lexus standalone unit documented as 'LEXUS-<digits>',^LEXUS-[0-9]{5}$,researched
+Hyundai,Hyundai-TEST,Hotspot OFF by default; name set in head unit,,researched
+Honda,Honda-TEST,Hotspot OFF by default; name set in head unit,,researched
+Nissan,Nissan-TEST,Hotspot OFF by default; name set in head unit,,researched
+General Motors,General Motors-TEST,"Brand-based default 'myChevrolet'/'myCadillac'/'myGMC', user-changeable",^my(Chevrolet|Cadillac|GMC|Buick)$,researched
+Ford,Ford-TEST,"Name stored in vehicle, varies by model; no fixed public default",,researched
+Peugeot,Peugeot-TEST,Hotspot OFF by default; name set in head unit,,researched
+Sony Honda Mobility,Sony Honda Mobility-TEST,Hotspot OFF by default; name set in head unit,,researched
+BYD,BYD-TEST,"In-car hotspot OFF by default; if enabled, system/app-named with device-specific suffix, not a bare marque",,category
+Harley-Davidson,Harley-Davidson-TEST,No standardized public Wi-Fi SSID; app/BLE pairing typical,,category
+Triumph,Triumph-TEST,No standardized public Wi-Fi SSID; app/BLE pairing typical,,category
+Yamaha Motor,Yamaha Motor-TEST,No standardized public Wi-Fi SSID; app/BLE pairing typical,,category
+Mercury Marine,Mercury Marine-TEST,No standardized public Wi-Fi SSID; app/BLE pairing typical,,category
+Cirrus Aircraft,Cirrus Aircraft-TEST,No standardized public Wi-Fi SSID; avionics/app pairing,,category
+Piaggio Fast Forward,Piaggio Fast Forward-TEST,No persistent Wi-Fi SSID; BLE/app pairing,,category
+VanMoof,VanMoof-TEST,No persistent Wi-Fi SSID; BLE/app pairing,,category
+Cowboy,Cowboy-TEST,No persistent Wi-Fi SSID; BLE/app pairing,,category
+Trek,Trek-TEST,No persistent Wi-Fi SSID; BLE/app pairing,,category
+Meta,Meta-TEST,No persistent SSID; transient Wi-Fi Direct 'Meta_Glasses_<id>' during transfer only,^Meta_Glasses_[0-9A-Za-z]{4}$,researched
+Meta,Meta-TEST,No persistent SSID; transient Wi-Fi Direct 'Meta_Glasses_<id>' during transfer only,^Meta_Glasses_[0-9A-Za-z]{4}$,researched
+Luxottica,Luxottica-TEST,Ray-Ban Meta: no persistent SSID; transient 'Meta_Glasses_<id>' during transfer only,^Meta_Glasses_[0-9A-Za-z]{4}$,researched
+Vuzix,Vuzix-TEST,No persistent SSID; transient during transfer only,,category
+Snap,Snap-TEST,No persistent SSID; transient during transfer only,,category
+Apple,Apple-TEST,No brand Wi-Fi SSID broadcast; MAC-randomised BLE only,,researched
+TAG Heuer,TAG Heuer-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Louis Vuitton,Louis Vuitton-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Vertu,Vertu-TEST,No brand Wi-Fi SSID broadcast,,researched
+Festina,Festina-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Seiko,Seiko-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Citizen,Citizen-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Casio,Casio-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Garmin,Garmin-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Suunto,Suunto-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Polar,Polar-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Oura,Oura-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Oura,Oura-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Circular,Circular-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Movano,Movano-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Withings,Withings-TEST,No Wi-Fi SSID broadcast; BLE pairing,,category
+Bang & Olufsen,Bang & Olufsen-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Devialet,Devialet-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Bowers & Wilkins,Bowers & Wilkins-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+McIntosh,McIntosh-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Sennheiser,Sennheiser-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Audeze,Audeze-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Sonos,Sonos-TEST,Setup-only open 'SONOS-<token>'; operating SonosNet mesh is hidden,^SONOS-[A-Za-z0-9+/=]+$,researched
+Bose,Bose-TEST,"Setup-only, product-named (e.g. 'Bose Home Speaker'); off otherwise",^Bose .+$,researched
+Beats,Beats-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Marshall,Marshall-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Dynaudio,Dynaudio-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Loewe,Loewe-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Audio Research,Audio Research-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Taiko Audio,Taiko Audio-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Klipsch,Klipsch-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Harman,Harman-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Tivoli Audio,Tivoli Audio-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Universal Audio,Universal Audio-TEST,"Wi-Fi SSID (if any) only during app setup, product-named; not persistent",,category
+Nespresso,Nespresso-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+JURA,JURA-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Breville,Breville-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Miele,Miele-TEST,"'Miele@home <appliance type>', setup access point active ~30 min only",^Miele@home .+$,researched
+Liebherr,Liebherr-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+WMF,WMF-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Vorwerk,Vorwerk-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Hestan Cue,Hestan Cue-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+June Oven,June Oven-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Coravin,Coravin-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Ember,Ember-TEST,No persistent Wi-Fi SSID; BLE pairing,,category
+Combustion Inc.,Combustion Inc.-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+MEATER,MEATER-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Weber,Weber-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Anova,Anova-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Dyson,Dyson-TEST,Setup-only 'DYSON-<id>' from device sticker; discoverable mode times out,^DYSON-[A-Z0-9][A-Z0-9-]*$,researched
+Eight Sleep,Eight Sleep-TEST,Setup-mode transient network only; BLE/app pairing,,category
+Peloton,Peloton-TEST,Joins home Wi-Fi; no persistent brand AP broadcast,,category
+Technogym,Technogym-TEST,Joins home Wi-Fi; no persistent brand AP broadcast,,category
+Kohler,Kohler-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Kohler Ventures,Kohler Ventures-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+TOTO,TOTO-TEST,Setup-mode transient network only (if any); BLE/app pairing otherwise,,category
+Crestron,Crestron-TEST,Hub/app pairing; controller SSID (if any) only in setup mode,,category
+Savant,Savant-TEST,Hub/app pairing; controller SSID (if any) only in setup mode,,category
+Lutron,Lutron-TEST,Hub/app pairing; controller SSID (if any) only in setup mode,,category
+August,August-TEST,No Wi-Fi SSID; BLE/hub pairing,,category
+Happiest Baby,Happiest Baby-TEST,Setup-mode transient network only; BLE/app pairing,,category
+Owlet,Owlet-TEST,Setup-mode transient network only; BLE/app pairing,,category
+Cybex,Cybex-TEST,Setup-mode transient network only; BLE/app pairing,,category
+Hasselblad,Hasselblad-TEST,"X2D Wi-Fi only in WLAN mode; name in camera settings, not a bare brand",,researched
+Leica,Leica-TEST,Q3/M11 pair via QR code / app; no bare-brand persistent SSID,,researched
+DJI,DJI-TEST,"'<model>-<hex>' / '<model>-RC-<hex>', only when powered in Wi-Fi mode",^[A-Za-z]+-(RC-)?[0-9A-Fa-f]{6}$,researched

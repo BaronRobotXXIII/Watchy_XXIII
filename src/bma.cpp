@@ -267,17 +267,24 @@ bool BMA423::enableActivityInterrupt(bool en) {
                                           en, &__devFptr));
 }
 
+// Raw activity state: BMA423_USER_STATIONARY (0), _WALKING (1), _RUNNING (2)
+// or BMA423_STATE_INVALID (3). Requires enableFeature(BMA423_ACTIVITY, true).
+uint8_t BMA423::getActivityState() {
+  uint8_t activity = BMA423_STATE_INVALID;
+  if (bma423_activity_output(&activity, &__devFptr) != BMA4_OK) {
+    return BMA423_STATE_INVALID;
+  }
+  return activity;
+}
+
+// The output is an enumeration, not bit flags, so compare values directly
+// (the previous `activity & BMA423_USER_STATIONARY` test was always false).
 const char *BMA423::getActivity() {
-  uint8_t activity;
-  bma423_activity_output(&activity, &__devFptr);
-  if (activity & BMA423_USER_STATIONARY) {
-    return "BMA423_USER_STATIONARY";
-  } else if (activity & BMA423_USER_WALKING) {
-    return "BMA423_USER_WALKING";
-  } else if (activity & BMA423_USER_RUNNING) {
-    return "BMA423_USER_RUNNING";
-  } else if (activity & BMA423_STATE_INVALID) {
-    return "BMA423_STATE_INVALID";
+  switch (getActivityState()) {
+  case BMA423_USER_STATIONARY: return "BMA423_USER_STATIONARY";
+  case BMA423_USER_WALKING:    return "BMA423_USER_WALKING";
+  case BMA423_USER_RUNNING:    return "BMA423_USER_RUNNING";
+  case BMA423_STATE_INVALID:   return "BMA423_STATE_INVALID";
   }
   return "None";
 }

@@ -1,0 +1,105 @@
+# Bluetooth SIG company identifiers (16-bit) for luxury/premium device makers.
+# These appear as the first 2 bytes (little-endian) of BLE Manufacturer Specific Data (AD type 0xFF).
+# Source: https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/company_identifiers/company_identifiers.yaml
+# company_id and registered_name are copied verbatim from the registry; category and brands are descriptive.
+company_id,registered_name,category,brands
+0x010E,Audi AG,Automotive,Audi
+0x0120,Porsche AG,Automotive,Porsche
+0x05EB,Bayerische Motoren Werke AG,Automotive,BMW / MINI / Rolls-Royce Motor Cars
+0x017C,Mercedes-Benz Group AG,Automotive,Mercedes-Benz / Maybach
+0x1048,Ferrari s.p.a.,Automotive,Ferrari
+0x020B,Jaguar Land Rover Limited,Automotive,Jaguar / Land Rover / Range Rover
+0x022B,"Tesla, Inc.",Automotive,Tesla
+0x0941,"Rivian Automotive, LLC",Automotive,Rivian
+0x0B9F,Group Lotus Limited,Automotive,Lotus
+0x0B48,"NIO USA, Inc.",Automotive,NIO
+0x011F,Volkswagen AG,Automotive,Volkswagen Group (parent of Bentley / Lamborghini)
+0x0977,TOYOTA motor corporation,Automotive,Toyota / Lexus
+0x0826,Hyundai Motor Company,Automotive,Hyundai / Genesis
+0x0915,"Honda Motor Co., Ltd.",Automotive,Honda / Acura
+0x0BA6,"Nissan Motor Co., Ltd.",Automotive,Nissan / Infiniti
+0x0068,General Motors,Automotive,General Motors / Cadillac
+0x0723,Ford Motor Company,Automotive,Ford / Lincoln
+0x0A88,PSA Peugeot Citroen,Automotive,Peugeot / Citroen / DS
+0x0EDE,Sony Honda Mobility Inc.,Automotive,Sony Honda Mobility (Afeela)
+0x0C34,BYD Company Limited,Automotive,BYD
+0x10BC,Harley-Davidson Motor Company,Motorcycle,Harley-Davidson
+0x10DD,Triumph Designs Ltd,Motorcycle,Triumph
+0x0CA1,"YAMAHA MOTOR CO.,LTD.",Motorcycle / Marine,Yamaha Motor
+0x0E86,"Mercury Marine, a division of Brunswick Corporation",Marine,Mercury Marine
+0x1105,Cirrus Design Corporation,Aviation,Cirrus Aircraft
+0x083B,Piaggio Fast Forward,Personal mobility,Piaggio Fast Forward (gita)
+0x0A4F,VANMOOF Global Holding B.V.,E-bike,VanMoof
+0x05E8,COWBOY,E-bike,Cowboy
+0x0B86,Trek Bicycle,Bicycle,Trek
+0x01AB,"Meta Platforms, Inc.",Smart glasses / XR,Meta
+0x058E,"Meta Platforms Technologies, LLC",Smart glasses / XR,Meta (Reality Labs / Quest)
+0x0D53,Luxottica Group S.p.A,Smart glasses / Eyewear,Luxottica (Ray-Ban / Oakley)
+0x060C,Vuzix Corporation,Smart glasses,Vuzix
+0x03C2,Snapchat Inc,Smart glasses,Snap (Spectacles)
+0x004C,"Apple, Inc.",Wearables / XR,Apple
+0x0CE7,TAG HEUER SA,Luxury watch,TAG Heuer
+0x0A26,Louis Vuitton,Luxury watch / Fashion,Louis Vuitton
+0x00A2,Vertu Corporation Limited,Luxury phone,Vertu
+0x0D1E,FESTINA LOTUS SA,Watch,Festina / Lotus
+0x0B8A,Seiko Instruments Inc.,Watch,Seiko
+0x02EE,"Citizen Holdings Co., Ltd.",Watch,Citizen
+0x0178,"CASIO COMPUTER CO., LTD.",Watch,Casio
+0x0087,"Garmin International, Inc.",Watch / Wearable,Garmin
+0x009F,Suunto Oy,Watch / Wearable,Suunto
+0x006B,Polar Electro OY,Watch / Wearable,Polar
+0x0304,Oura Health Ltd,Smart ring,Oura
+0x02B2,Oura Health Oy,Smart ring,Oura (Finland entity)
+0x0E7B,Circular,Smart ring,Circular
+0x0D4F,Movano Inc.,Smart ring,Movano (Evie)
+0x03FF,Withings,Wearable / Health,Withings
+0x0103,Bang & Olufsen A/S,Audio,Bang & Olufsen
+0x0258,Devialet SA,Audio,Devialet
+0x014F,B&W Group Ltd.,Audio,Bowers & Wilkins / Denon / Marantz
+0x0C30,McIntosh Group Inc,Audio,McIntosh / Sonus faber
+0x0494,SENNHEISER electronic GmbH & Co. KG,Audio,Sennheiser
+0x0F35,Audeze LLC,Audio,Audeze
+0x05A7,Sonos Inc,Audio,Sonos
+0x009E,Bose Corporation,Audio,Bose
+0x00CC,Beats Electronics,Audio,Beats
+0x065A,Marshall Group AB,Audio,Marshall
+0x0EDF,Dynaudio A/S,Audio,Dynaudio
+0x0E59,Loewe Technology GmbH,Audio / TV,Loewe
+0x10A2,Audio Research Corporation,Audio,Audio Research
+0x0D7D,Taiko Audio B.V.,Audio,Taiko Audio
+0x07FA,"Klipsch Group, Inc.",Audio,Klipsch
+0x0057,"Harman International Industries, Inc.",Audio,Harman (JBL / Harman Kardon / Mark Levinson)
+0x014A,"Tivoli Audio, LLC",Audio,Tivoli Audio
+0x09C2,"Universal Audio, Inc.",Audio,Universal Audio
+0x0225,Nestlé Nespresso S.A.,Coffee,Nespresso
+0x0C25,JURA Elektroapparate AG,Coffee,JURA
+0x0955,Breville Group,Coffee / Kitchen,Breville / Sage
+0x0BC1,Miele & Cie. KG,Appliance,Miele
+0x10D9,Liebherr-Hausgeraete GmbH,Appliance,Liebherr
+0x0A33,WMF AG,Kitchen,WMF
+0x086E,Vorwerk Elektrowerke GmbH & Co. KG,Kitchen,Vorwerk (Thermomix)
+0x03F1,Hestan Smart Cooking Inc.,Kitchen,Hestan Cue
+0x07C5,"June Life, Inc.",Kitchen,June Oven
+0x0650,"Coravin, Inc.",Wine,Coravin
+0x03C1,"Ember Technologies, Inc.",Drinkware,Ember
+0x09C7,"Combustion, LLC",Kitchen,Combustion Inc.
+0x037B,Apption Labs Inc.,Kitchen,MEATER
+0x0DF2,Weber-Stephen Products LLC,Grill,Weber
+0x05D0,Anova Applied Electronics,Kitchen,Anova
+0x0A12,Dyson Technology Limited,Appliance,Dyson
+0x1142,Eight Sleep Inc.,Sleep,Eight Sleep
+0x0768,Peloton Interactive Inc.,Fitness,Peloton
+0x026D,Technogym SPA,Fitness,Technogym
+0x0594,Kohler Company,Bath / Home,Kohler
+0x0F88,"Kohler Ventures, Inc.",Bath / Home,Kohler Ventures
+0x0A8F,TOTO LTD.,Bath,TOTO
+0x04BA,"Crestron Electronics, Inc.",Home automation,Crestron
+0x01D9,Savant Systems LLC,Home automation,Savant
+0x04DE,"Lutron Electronics Co., Inc.",Home automation,Lutron
+0x01D1,"August Home, Inc",Smart lock,August
+0x0A69,"HAPPIEST BABY, INC.",Baby,Happiest Baby (SNOO)
+0x0E9F,Owlet Baby Care Inc.,Baby,Owlet
+0x078D,Cybex GmbH,Baby,Cybex
+0x10D4,Victor Hasselblad AB,Camera,Hasselblad
+0x051A,Leica Camera AG,Camera,Leica
+0x08AA,"SZ DJI TECHNOLOGY CO.,LTD",Drone / Camera,DJI

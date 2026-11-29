@@ -100,7 +100,14 @@
 #define APP_STATE       1
 #define FW_UPDATE_STATE 2
 #define MENU_HEIGHT     25
+#ifndef LUXURY_BEACON_ENABLED
+#define LUXURY_BEACON_ENABLED 1 // see Luxury BLE beacon section below
+#endif
+#if LUXURY_BEACON_ENABLED
+#define MENU_LENGTH     7
+#else
 #define MENU_LENGTH     6
+#endif
 // set time
 #define SET_HOUR   0
 #define SET_MINUTE 1
@@ -116,5 +123,35 @@
 #define SOFTWARE_VERSION_PATCH 0
 #define HARDWARE_VERSION_MAJOR 1
 #define HARDWARE_VERSION_MINOR 0
+// Luxury BLE beacon (see LuxuryBeacon.h)
+// Each minute tick broadcasts the next entry from luxury_ble_company_ids.csv
+// as a BLE company ID. Override with -D build flags.
+// LUXURY_BEACON_ENABLED (compile the feature and its menu item in) is set
+// above, next to MENU_LENGTH, which depends on it.
+#ifndef LUXURY_BEACON_DEFAULT_MODE // after power-up/reset: 0 off, 1 on
+#define LUXURY_BEACON_DEFAULT_MODE 1
+#endif
+#ifndef LUXURY_BEACON_DURATION_MS // how long to advertise on each minute tick
+#define LUXURY_BEACON_DURATION_MS 3000
+#endif
+#ifndef LUXURY_BEACON_INTERVAL_MS // advertising interval (>= 20 ms)
+#define LUXURY_BEACON_INTERVAL_MS 100
+#endif
+#ifndef LUXURY_BEACON_PAYLOAD // bytes after the company ID (max 23 chars)
+#define LUXURY_BEACON_PAYLOAD ""
+#endif
+// Luxury DHCP hostname (see LuxuryHostname.h)
+// Every time the watch joins your WiFi as a client it presents the next
+// luxury device name from the list as its DHCP hostname (what routers show
+// in their client list). Independent of the beacon above.
+#ifndef LUXURY_HOSTNAME_ENABLED
+#define LUXURY_HOSTNAME_ENABLED 1
+#endif
+#ifndef LUXURY_HOSTNAME_SUFFIX // 1: append "-XXXX" (hex, fixed per name) like many devices do
+#define LUXURY_HOSTNAME_SUFFIX 1
+#endif
+#ifndef LUXURY_HOSTNAME_MAC // 1: each name also gets its own (fixed) MAC address
+#define LUXURY_HOSTNAME_MAC 1
+#endif
 
 #endif

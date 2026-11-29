@@ -1,4 +1,10 @@
 #include "Watchy.h"
+#if LUXURY_BEACON_ENABLED
+#include "LuxuryBeacon.h"
+#endif
+#if LUXURY_HOSTNAME_ENABLED
+#include "LuxuryHostname.h"
+#endif
 
 #ifdef ARDUINO_ESP32S3_DEV
   Watchy32KRTC Watchy::RTC;
@@ -63,6 +69,11 @@ void Watchy::init(String datetime) {
       }
       break;
     }
+    #if LUXURY_BEACON_ENABLED
+    if (LuxuryBeacon::isOn()) {
+      LuxuryBeacon::advertiseNext(); // rotate identity once per minute tick
+    }
+    #endif
     break;
   case ESP_SLEEP_WAKEUP_EXT1: // button Press
     handleButtonPress();
@@ -89,6 +100,11 @@ void Watchy::init(String datetime) {
     RTC.read(bootTime);
     showWatchFace(false); // full update on reset
     vibMotor(75, 4);
+    #if LUXURY_BEACON_ENABLED
+    if (LuxuryBeacon::isOn()) {
+      LuxuryBeacon::advertiseNext(); // first identity right after reset
+    }
+    #endif
     // For some reason, seems to be enabled on first boot
     esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
     break;
@@ -163,6 +179,11 @@ void Watchy::handleButtonPress() {
       case 5:
         showSyncNTP();
         break;
+      #if LUXURY_BEACON_ENABLED
+      case 6:
+        showLuxuryBeacon();
+        break;
+      #endif
       default:
         break;
       }
@@ -245,6 +266,11 @@ void Watchy::handleButtonPress() {
           case 5:
             showSyncNTP();
             break;
+          #if LUXURY_BEACON_ENABLED
+          case 6:
+            showLuxuryBeacon();
+            break;
+          #endif
           default:
             break;
           }
@@ -298,7 +324,11 @@ void Watchy::showMenu(byte menuIndex, bool partialRefresh) {
   const char *menuItems[] = {
       "About Watchy", "Vibrate Motor", "Show Accelerometer",
       "Set Time",     "Setup WiFi",    /*"Update Firmware",*/
-      "Sync NTP"};
+      "Sync NTP"
+  #if LUXURY_BEACON_ENABLED
+      , "Luxury Beacon"
+  #endif
+      };
   for (int i = 0; i < MENU_LENGTH; i++) {
     yPos = MENU_HEIGHT + (MENU_HEIGHT * i);
     display.setCursor(0, yPos);
@@ -331,7 +361,11 @@ void Watchy::showFastMenu(byte menuIndex) {
   const char *menuItems[] = {
       "About Watchy", "Vibrate Motor", "Show Accelerometer",
       "Set Time",     "Setup WiFi",    /*"Update Firmware",*/
-      "Sync NTP"};
+      "Sync NTP"
+  #if LUXURY_BEACON_ENABLED
+      , "Luxury Beacon"
+  #endif
+      };
   for (int i = 0; i < MENU_LENGTH; i++) {
     yPos = MENU_HEIGHT + (MENU_HEIGHT * i);
     display.setCursor(0, yPos);
@@ -411,6 +445,33 @@ void Watchy::showBuzz() {
   vibMotor();
   showMenu(menuIndex, false);
 }
+
+#if LUXURY_BEACON_ENABLED
+void Watchy::showLuxuryBeacon() {
+  // Each press toggles the BLE beacon on/off
+  uint8_t mode = LuxuryBeacon::cycleMode();
+  bool on      = mode != LuxuryBeacon::MODE_OFF;
+  display.setFullWindow();
+  display.fillScreen(GxEPD_BLACK);
+  display.setFont(&FreeMonoBold9pt7b);
+  display.setTextColor(GxEPD_WHITE);
+  display.setCursor(0, 30);
+  display.println("Luxury Beacon");
+  display.println(LuxuryBeacon::modeName(mode));
+  display.println();
+  if (on) {
+    display.println("Next ID each min");
+    display.print("Last: ");
+    display.println(LuxuryBeacon::current().brand);
+  } else {
+    display.println("Not advertising");
+  }
+  display.display(false); // full refresh
+  vibMotor(75, on ? 4 : 2);
+  delay(1500);
+  showMenu(menuIndex, false);
+}
+#endif
 
 void Watchy::vibMotor(uint8_t intervalMs, uint8_t length) {
   pinMode(VIB_MOTOR_PIN, OUTPUT);
@@ -897,6 +958,9 @@ void Watchy::_bmaConfig() {
   sensor.enableFeature(BMA423_TILT, true);
   // Enable BMA423 isDoubleClick feature
   sensor.enableFeature(BMA423_WAKEUP, true);
+  // Enable BMA423 activity recognition (stationary / walking / running).
+  // Polled via sensor.getActivityState(); no interrupt, so no extra wakeups.
+  sensor.enableFeature(BMA423_ACTIVITY, true);
 
   // Reset steps
   sensor.resetStepCounter();
@@ -914,6 +978,9 @@ void Watchy::setupWifi() {
   wifiManager.resetSettings();
   wifiManager.setTimeout(WIFI_AP_TIMEOUT);
   wifiManager.setAPCallback(_configModeCallback);
+  #if LUXURY_HOSTNAME_ENABLED
+  wifiManager.setHostname(LuxuryHostname::next()); // used when pairing joins
+  #endif
   display.setFullWindow();
   display.fillScreen(GxEPD_BLACK);
   display.setFont(&FreeMonoBold9pt7b);
@@ -956,6 +1023,9 @@ void Watchy::_configModeCallback(WiFiManager *myWiFiManager) {
 }
 
 bool Watchy::connectWiFi() {
+  #if LUXURY_HOSTNAME_ENABLED
+  LuxuryHostname::next(); // new DHCP hostname for this connection
+  #endif
   if (WL_CONNECT_FAILED ==
       WiFi.begin()) { // WiFi not setup, you can also use hard coded credentials
                       // with WiFi.begin(SSID,PASS);

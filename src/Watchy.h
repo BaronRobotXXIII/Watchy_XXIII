@@ -86,6 +86,9 @@ public:
   void showFastMenu(byte menuIndex);
   void showAbout();
   void showBuzz();
+  #if LUXURY_BEACON_ENABLED
+  void showLuxuryBeacon(); // menu item: toggles the luxury BLE beacon
+  #endif
   void showAccelerometer();
   void showUpdateFW();
   void showSyncNTP();

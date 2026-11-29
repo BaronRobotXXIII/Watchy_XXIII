@@ -22,7 +22,7 @@
     { "name": "NTPClient" },
     {
       "name": "Rtc_Pcf8563",
-      "version": "https://github.com/orbitalair/Rtc_Pcf8563.git#master"
+      "version": "https://github.com/orbitalair/Rtc_Pcf8563.git#9b9d35940ac038a9b93a4c828176426bc1f56e91"
     },
     {
       "name": "GxEPD2",

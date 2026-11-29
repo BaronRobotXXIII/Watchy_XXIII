@@ -66,6 +66,7 @@ public:
   uint32_t getSensorTime();
 
   const char *getActivity();
+  uint8_t getActivityState();
   bool setRemapAxes(struct bma423_axes_remap *remap_data);
 
   bool enableFeature(uint8_t feature, uint8_t enable);
